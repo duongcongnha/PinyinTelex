@@ -1,0 +1,241 @@
+# PinyinTelex
+
+Bộ gõ **tiếng Việt** và **pinyin có dấu thanh** cho Windows. Tiếng Việt gõ kiểu Telex như UniKey, còn dấu pinyin gõ bằng các phím số 1 2 3 4.
+
+## Bắt đầu nhanh
+
+1. Thoát UniKey, EVKey hoặc bộ gõ khác nếu đang mở. Hai bộ gõ chạy cùng lúc sẽ làm chữ bị sai.
+2. Mở `PinyinTelex.exe`. App không cần cài đặt. Biểu tượng của app nằm cạnh đồng hồ, góc dưới bên phải màn hình.
+3. Mở Word, trình duyệt hoặc bất kỳ chỗ nào gõ được chữ rồi gõ thử:
+
+<!-- V -->
+| Gõ | Ra |
+|---|---|
+| `xin chaof` | xin chào |
+| `tieesng Vieetj` | tiếng Việt |
+
+Để gõ pinyin, bấm chuột trái vào biểu tượng cho tới khi hiện chữ **VP**, rồi gõ:
+
+<!-- M -->
+| Gõ | Ra |
+|---|---|
+| `ni3hao3` | nǐhǎo |
+
+> Không thấy biểu tượng? Bấm mũi tên **^** cạnh đồng hồ, rồi kéo biểu tượng ra thanh tác vụ.
+
+## Bốn chế độ gõ
+
+Chữ trên biểu tượng cho biết app đang ở chế độ nào.
+
+| Biểu tượng | Chế độ | Dùng khi |
+|---|---|---|
+| **V** đỏ | Tiếng Việt | Gõ tiếng Việt hằng ngày. Phím số luôn ra số. |
+| **E** xanh dương | Tiếng Anh | Tắt bộ gõ, gõ gì ra nấy. |
+| **VP** tím | Việt + Pinyin | Viết lẫn tiếng Việt và pinyin, ví dụ soạn bài học tiếng Trung. |
+| **P** xanh lá | Chỉ Pinyin | Gõ toàn pinyin. Các chữ s f r x j w không biến thành dấu. |
+
+### Cách đổi chế độ
+
+| Thao tác | Kết quả |
+|---|---|
+| Nhấn **Ctrl + Shift** | Chuyển qua lại Tiếng Việt và Tiếng Anh |
+| Bấm **chuột trái** vào biểu tượng | Lần lượt V, E, VP, P rồi quay lại V |
+| **Nhấp đúp** vào biểu tượng | Mở Bảng điều khiển, giữ nguyên chế độ |
+| Bấm **chuột phải** vào biểu tượng | Mở menu, chọn thẳng chế độ cần dùng |
+
+Đang ở VP hoặc P mà nhấn Ctrl + Shift thì app chuyển sang Tiếng Anh. App nhớ chế độ dùng lần cuối cho lần mở sau.
+
+## Gõ tiếng Việt
+
+Dùng được ở chế độ **V** và **VP**.
+
+### Chữ có mũ, có móc
+
+<!-- V -->
+| Gõ | Ra |
+|---|---|
+| `aa` | â |
+| `aw` | ă |
+| `ee` | ê |
+| `oo` | ô |
+| `ow` | ơ |
+| `uw` | ư |
+| `uow` | ươ |
+| `dd` | đ |
+
+Gõ riêng phím w, [ hoặc ] thì ra đúng ký tự đó, không ra ư hay ơ.
+
+### Dấu thanh
+
+<!-- V -->
+| Phím | Dấu | Gõ | Ra |
+|---|---|---|---|
+| **s** | sắc | `mas` | má |
+| **f** | huyền | `maf` | mà |
+| **r** | hỏi | `mar` | mả |
+| **x** | ngã | `max` | mã |
+| **j** | nặng | `maj` | mạ |
+| **z** | bỏ dấu | `masz` | ma |
+
+### Ví dụ
+
+<!-- V -->
+| Gõ | Ra |
+|---|---|
+| `dduwowngf` | đường |
+| `nguowif` | người |
+| `khoer` | khỏe |
+| `quyeets` | quyết |
+| `QDDND` | QĐND |
+
+Dấu có thể gõ ngay sau nguyên âm hoặc ở cuối từ, app tự đặt đúng chỗ:
+
+<!-- V -->
+| Gõ | Ra |
+|---|---|
+| `tieesng` | tiếng |
+| `tieengs` | tiếng |
+| `tiengse` | tiếng |
+
+Gõ nhầm dấu thì chỉ cần gõ dấu đúng, không phải xóa:
+
+<!-- V -->
+| Gõ | Ra |
+|---|---|
+| `masf` | mà |
+
+### Gõ từ tiếng Anh khi đang ở tiếng Việt
+
+Gõ lặp phím dấu thêm một lần để hủy dấu:
+
+<!-- V -->
+| Gõ | Ra |
+|---|---|
+| `ass` | as |
+| `passs` | pass |
+| `seee` | see |
+| `tesst` | test |
+| `gooogle` | google |
+
+Nếu gõ nhiều tiếng Anh, nhấn **Ctrl + Shift** để tắt bộ gõ sẽ nhanh hơn.
+
+## Gõ pinyin
+
+Dùng được ở chế độ **VP** và **P**. Gõ xong âm tiết rồi gõ số thanh điệu.
+
+### Bốn thanh
+
+<!-- M -->
+| Phím | Thanh | Gõ | Ra |
+|---|---|---|---|
+| **1** | thanh 1, ngang | `ma1` | mā |
+| **2** | thanh 2, đi lên | `ma2` | má |
+| **3** | thanh 3, xuống rồi lên | `ma3` | mǎ |
+| **4** | thanh 4, đi xuống | `ma4` | mà |
+
+Thanh nhẹ thì không gõ số. App tự đặt dấu vào đúng nguyên âm:
+
+<!-- M -->
+| Gõ | Ra |
+|---|---|
+| `xue2` | xué |
+| `liu2` | liú |
+| `gui4` | guì |
+| `dou1` | dōu |
+
+### Chữ ü
+
+Phím **5** đổi u thành ü. Dấu thanh gõ trước hay sau số 5 đều được.
+
+<!-- M -->
+| Gõ | Ra |
+|---|---|
+| `nu5` | nü |
+| `nu53` | nǚ |
+| `nu35` | nǚ |
+| `lu5e4` | lüè |
+
+### Gõ liền nhiều âm tiết
+
+<!-- M -->
+| Gõ | Ra |
+|---|---|
+| `zhong1guo2` | zhōngguó |
+| `lao3shi1` | lǎoshī |
+| `dui4buqi3` | duìbuqǐ |
+| `xi1'an1` | xī'ān |
+| `wan2r` | wánr |
+
+> Âm tiết đầu tiên của từ phải có dấu. Nếu gõ `beijing1`, app không biết `bei` thanh mấy nên sẽ để nguyên số 1. Hãy gõ `bei3jing1`.
+
+### Sửa và hủy dấu
+
+<!-- M -->
+| Muốn | Gõ | Ra |
+|---|---|---|
+| Đổi sang thanh khác | `ma12` | má |
+| Hủy dấu, lấy lại số | `ma11` | ma1 |
+| Hủy hai chấm | `nu55` | nu5 |
+
+## Gõ lẫn Việt và pinyin
+
+Ở chế độ **VP**, dấu tiếng Việt là chữ, dấu pinyin là số nên gõ lẫn thoải mái:
+
+<!-- M -->
+| Gõ | Ra |
+|---|---|
+| `ni3hao3 laf xin chaof` | nǐhǎo là xin chào |
+
+Vài trường hợp cần để ý:
+
+<!-- M -->
+| Muốn có | Gõ | Ra |
+|---|---|---|
+| Âm "er" | `err2` | ér |
+| Pinyin có đuôi r | `hair2` | háir |
+| Chữ Việt có dấu hỏi, kèm số | `hair22` | hải2 |
+
+Pinyin không dấu có thể bị hiểu thành tiếng Việt, ví dụ `laoshi` ra "láohi". Gặp trường hợp này, hãy chuyển sang chế độ **P**.
+
+## Gõ số
+
+Ở chế độ **VP** và **P**, phím 1 đến 5 ở hàng số có thể biến thành dấu, ví dụ `A4` ra À và `quan1` ra quān. Khi cần số thật, chọn một trong các cách:
+
+- Gõ số ở **bàn phím số bên phải** (numpad). Số ở đây luôn là số.
+- Gõ lặp số đó: `A44` ra A4.
+- Chuyển về chế độ **V** hoặc **E**.
+
+## Bảng điều khiển
+
+Nhấp đúp vào biểu tượng để mở bảng. Cũng có thể bấm chuột phải, chọn **Bảng điều khiển**, hoặc mở lại `PinyinTelex.exe`.
+
+| Mục | Ý nghĩa |
+|---|---|
+| Chế độ gõ | Chọn một trong bốn chế độ |
+| Sửa lỗi gợi ý (Chrome, Excel) | Tránh mất chữ hoặc lặp chữ ở ô có gợi ý tự động. Nên để bật. |
+| Khởi động cùng Windows | Tự chạy ngầm mỗi khi mở máy |
+| Hiện bảng này khi mở app | Tắt nếu muốn app mở lên là chạy ngầm luôn |
+| Gõ thử | Ô trống để thử cách gõ |
+
+Nút **Đóng** chỉ ẩn bảng, bộ gõ vẫn chạy. Muốn tắt hẳn thì bấm **Thoát hẳn**.
+
+## Xử lý sự cố
+
+### Gõ không ra dấu
+
+- Xem biểu tượng: nếu là **E** thì nhấn Ctrl + Shift.
+- Muốn gõ pinyin thì biểu tượng phải là **VP** hoặc **P**.
+- Một số chương trình chạy bằng quyền quản trị (Run as administrator) sẽ không nhận bộ gõ. Hãy mở PinyinTelex bằng quyền quản trị, hoặc mở chương trình kia bình thường.
+
+### Chữ bị lặp, bị mất hoặc sai dấu
+
+- Kiểm tra xem UniKey, EVKey hoặc bộ gõ khác có đang chạy không, rồi thoát nó.
+- Thử bật hoặc tắt mục **Sửa lỗi gợi ý** trong Bảng điều khiển.
+
+### Chữ hiện thành ô vuông hoặc lệch kiểu
+
+Phông chữ đang dùng không có ký tự pinyin. Hãy đổi sang Segoe UI, Arial, Times New Roman hoặc Calibri.
+
+### Gỡ bỏ app
+
+Tắt mục **Khởi động cùng Windows**, bấm **Thoát hẳn**, rồi xóa file `PinyinTelex.exe`.

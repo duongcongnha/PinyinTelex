@@ -1,0 +1,49 @@
+name: Release
+
+# Push tag v* : chạy test, build rồi đăng release kèm PinyinTelex.exe.
+# Chạy tay (Run workflow): chỉ test và build, không đăng release.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Kiểm tra tag khớp số phiên bản
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        run: |
+          $version = ([xml](Get-Content src/PinyinTelex.csproj -Raw)).SelectSingleNode('//Version').InnerText
+          if ($env:GITHUB_REF_NAME -ne "v$version") {
+            Write-Output "::error::Tag $env:GITHUB_REF_NAME không khớp Version $version trong src/PinyinTelex.csproj"
+            exit 1
+          }
+
+      - name: Test và build
+        shell: cmd
+        run: call build.cmd
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: PinyinTelex
+          path: PinyinTelex.exe
+          if-no-files-found: error
+
+      - name: Đăng release
+        if: github.ref_type == 'tag'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" PinyinTelex.exe --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" PinyinTelex.exe --verify-tag --title "PinyinTelex ${GITHUB_REF_NAME#v}" --generate-notes
+          fi

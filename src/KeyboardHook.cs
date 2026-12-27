@@ -1,0 +1,147 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Runtime.InteropServices;
+using System.Windows.Forms;
+using static PinyinTelex.Native;
+
+namespace PinyinTelex
+{
+    /// <summary>Bắt phím toàn hệ thống, đưa qua engine và gửi kết quả lại cho cửa sổ đang gõ.</summary>
+    sealed class KeyboardHook : IDisposable
+    {
+        static readonly IntPtr Marker = new IntPtr(0x50594E54);     // đánh dấu phím do chính mình gửi
+        const char Filler = '\u202F';
+
+        readonly KeyEngine engine;
+        readonly HookProc keyProc, mouseProc;       // giữ tham chiếu để GC không dọn mất
+        readonly WinEventProc focusProc;
+        readonly IntPtr keyHook, mouseHook, focusHook;
+        bool togglePending;
+
+        public bool FixAutocomplete = true;
+        public event Action ToggleRequested;
+
+        public KeyboardHook(KeyEngine engine)
+        {
+            this.engine = engine;
+            keyProc = OnKey; mouseProc = OnMouse;
+            focusProc = (h, e, w, o, c, t, time) => engine.Reset();
+            var module = GetModuleHandle(null);
+            keyHook = SetWindowsHookEx(WH_KEYBOARD_LL, keyProc, module, 0);
+            if (keyHook == IntPtr.Zero) throw new Win32Exception();
+            mouseHook = SetWindowsHookEx(WH_MOUSE_LL, mouseProc, module, 0);
+            focusHook = SetWinEventHook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, IntPtr.Zero, focusProc, 0, 0, 0);
+        }
+
+        public void Dispose()
+        {
+            UnhookWindowsHookEx(keyHook);
+            UnhookWindowsHookEx(mouseHook);
+            UnhookWinEvent(focusHook);
+        }
+
+        IntPtr OnMouse(int code, IntPtr w, IntPtr l)
+        {
+            int m = (int)w;
+            if (code >= 0 && (m == WM_LBUTTONDOWN || m == WM_RBUTTONDOWN || m == WM_MBUTTONDOWN))
+            {
+                engine.Reset();
+                togglePending = false;
+            }
+            return CallNextHookEx(mouseHook, code, w, l);
+        }
+
+        IntPtr OnKey(int code, IntPtr w, IntPtr l)
+        {
+            if (code >= 0)
+            {
+                var k = (KbdHook)Marshal.PtrToStructure(l, typeof(KbdHook));
+                int m = (int)w;
+                if (k.Extra != Marker)
+                {
+                    bool down = m == WM_KEYDOWN || m == WM_SYSKEYDOWN;
+                    CheckToggle((Keys)k.Vk, down);
+                    if (down && engine.Mode != InputMode.English && Handle((Keys)k.Vk)) return new IntPtr(1);
+                }
+            }
+            return CallNextHookEx(keyHook, code, w, l);
+        }
+
+        static bool Down(Keys k) { return (GetAsyncKeyState((int)k) & 0x8000) != 0; }
+        static bool IsCtrl(Keys k) { return k == Keys.LControlKey || k == Keys.RControlKey || k == Keys.ControlKey; }
+        static bool IsShift(Keys k) { return k == Keys.LShiftKey || k == Keys.RShiftKey || k == Keys.ShiftKey; }
+
+        /// <summary>Ctrl+Shift (nhấn rồi thả, không kèm phím khác) để chuyển Việt/Anh.</summary>
+        void CheckToggle(Keys k, bool down)
+        {
+            if (down)
+                togglePending = (IsCtrl(k) && Down(Keys.ShiftKey) || IsShift(k) && Down(Keys.ControlKey))
+                                && !Down(Keys.Menu) && !Down(Keys.LWin) && !Down(Keys.RWin);
+            else if (togglePending && (IsCtrl(k) || IsShift(k)))
+            {
+                togglePending = false;
+                ToggleRequested?.Invoke();
+            }
+        }
+
+        /// <summary>True nếu đã xử lý xong và phải chặn phím gốc.</summary>
+        bool Handle(Keys k)
+        {
+            if (IsCtrl(k) || IsShift(k) || k == Keys.CapsLock || k == Keys.NumLock || k == Keys.Scroll ||
+                k == Keys.LMenu || k == Keys.RMenu || k == Keys.Menu || k == Keys.LWin || k == Keys.RWin ||
+                k == Keys.Packet)
+                return false;
+
+            if (Down(Keys.ControlKey) || Down(Keys.Menu) || Down(Keys.LWin) || Down(Keys.RWin))
+            {
+                engine.Reset();
+                return false;
+            }
+
+            bool shift = Down(Keys.ShiftKey);
+            Edit edit = null;
+            if (k >= Keys.A && k <= Keys.Z)
+            {
+                bool upper = shift ^ (GetKeyState((int)Keys.CapsLock) & 1) != 0;
+                edit = engine.Key((char)((upper ? 'A' : 'a') + (k - Keys.A)));
+            }
+            else if (k >= Keys.D0 && k <= Keys.D9 && !shift) edit = engine.Key((char)('0' + (k - Keys.D0)));
+            else if (k >= Keys.NumPad0 && k <= Keys.NumPad9) edit = engine.Literal((char)('0' + (k - Keys.NumPad0)));
+            else if (k == Keys.Back) edit = engine.Backspace();
+            else if (k == Keys.Space || k >= Keys.D0 && k <= Keys.D9 || k >= Keys.Multiply && k <= Keys.Divide ||
+                     k >= Keys.Oem1 && k <= Keys.Oem3 || k >= Keys.Oem4 && k <= Keys.Oem7 || k == Keys.Oem102)
+                engine.Break();
+            else engine.Reset();            // Enter, Tab, Esc, mũi tên, F1...
+
+            if (edit == null) return false;
+            Send(edit);
+            return true;
+        }
+
+        void Send(Edit e)
+        {
+            var list = new List<Input>();
+            int backs = e.Backs;
+            if (FixAutocomplete && backs > 0)
+            {
+                // Ký tự đệm đè lên phần gợi ý đang bôi đen, để Backspace không xóa hụt (Chrome, Excel)
+                Add(list, 0, Filler, 4);
+                backs++;
+            }
+            for (int i = 0; i < backs; i++) Add(list, (ushort)Keys.Back, (char)0x0E, 0);
+            foreach (char c in e.Insert) Add(list, 0, c, 4);
+            SendInput((uint)list.Count, list.ToArray(), Marshal.SizeOf(typeof(Input)));
+        }
+
+        static void Add(List<Input> list, ushort vk, char scan, uint flags)
+        {
+            for (uint up = 0; up <= 2; up += 2)
+                list.Add(new Input
+                {
+                    Type = 1,
+                    U = new InputUnion { Key = new KeyInput { Vk = vk, Scan = scan, Flags = flags | up, Extra = Marker } }
+                });
+        }
+    }
+}
