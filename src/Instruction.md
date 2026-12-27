@@ -246,6 +246,7 @@ Nhấp đúp vào biểu tượng để mở bảng. Cũng có thể bấm chu�
 | Khởi động cùng Windows | Tự chạy mỗi khi mở máy |
 | Hiện bảng này khi mở app | Hiện bảng điều khiển khi mở app, tắt nếu muốn app mở lên là chạy ngầm  |
 | Tự động cập nhật | Tự tải và cài bản mới. Xem mục **Cập nhật**. |
+| Nút **Kiểm tra cập nhật** | Tìm bản mới ngay |
 | Gõ thử | Ô trống để thử cách gõ |
 
 Nút **Đóng** chỉ ẩn bảng, bộ gõ vẫn chạy. Muốn tắt hẳn thì bấm **Thoát hẳn**.
@@ -254,7 +255,7 @@ Nút **Đóng** chỉ ẩn bảng, bộ gõ vẫn chạy. Muốn tắt hẳn th�
 
 Khi ô **Tự động cập nhật** đang bật, app kiểm tra bản mới trên GitHub mỗi ngày một lần. Có bản mới thì app tự tải về, đợi bạn ngừng dùng máy 1 phút và đã đóng các cửa sổ của app, rồi tự mở lại bằng bản mới. Các cài đặt được giữ nguyên.
 
-Muốn cập nhật ngay, bấm chuột phải vào biểu tượng, chọn **Kiểm tra cập nhật**.
+Muốn cập nhật ngay, bấm chuột phải vào biểu tượng, chọn **Kiểm tra cập nhật**, hoặc bấm nút cùng tên trong Bảng điều khiển. Số phiên bản đang dùng nằm trên thanh tiêu đề của bảng.
 
 > Nếu báo không cập nhật được vì không có quyền ghi, hãy chuyển `PinyinTelex.exe` sang thư mục khác, ví dụ Documents, rồi mở lại.
 

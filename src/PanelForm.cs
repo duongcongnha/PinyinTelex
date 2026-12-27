@@ -16,7 +16,7 @@ namespace PinyinTelex
         {
             this.app = app;
             SuspendLayout();
-            Text = "PinyinTelex";
+            Text = "PinyinTelex " + Updater.Current;
             Font = new Font("Segoe UI", 9.5f);
             AutoScaleDimensions = new SizeF(96, 96);
             AutoScaleMode = AutoScaleMode.Dpi;
@@ -51,6 +51,14 @@ namespace PinyinTelex
             options.Controls.Add(startup = Check("Khởi động cùng Windows", () => app.SetStartup(startup.Checked)));
             options.Controls.Add(showPanel = Check("Hiện bảng này khi mở app", () => app.SetShowPanel(showPanel.Checked)));
             options.Controls.Add(update = Check("Tự động cập nhật", () => app.SetAutoUpdate(update.Checked)));
+            Button checkNow = null;
+            checkNow = Button("Kiểm tra cập nhật", async () =>
+            {
+                checkNow.Enabled = false;
+                await app.CheckUpdateNow();
+                if (!checkNow.IsDisposed) checkNow.Enabled = true;
+            });
+            options.Controls.Add(checkNow);
             root.Controls.Add(Group("Tùy chọn", options));
 
             var test = new TextBox { Width = 330, Margin = new Padding(6) };

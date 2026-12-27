@@ -114,7 +114,7 @@ namespace PinyinTelex
             startupItem = new ToolStripMenuItem("Khởi động cùng Windows", null, (s, e) => SetStartup(!RunsAtStartup));
             menu.Items.Add(fixItem);
             menu.Items.Add(startupItem);
-            menu.Items.Add("Kiểm tra cập nhật (đang dùng " + Updater.Current + ")", null, (s, e) => CheckUpdateNow());
+            menu.Items.Add("Kiểm tra cập nhật (đang dùng " + Updater.Current + ")", null, async (s, e) => await CheckUpdateNow());
             menu.Items.Add("Hướng dẫn sử dụng", null, (s, e) => ShowHelp());
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add("Thoát", null, (s, e) => Quit());
@@ -179,7 +179,7 @@ namespace PinyinTelex
             }
         }
 
-        async void CheckUpdateNow()
+        public async Task CheckUpdateNow()
         {
             if (updating) return;
             try { if (ready == null) await FetchUpdate(); }
