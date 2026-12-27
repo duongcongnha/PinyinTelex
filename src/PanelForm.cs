@@ -8,7 +8,7 @@ namespace PinyinTelex
     sealed class PanelForm : Form
     {
         readonly TrayApp app;
-        readonly CheckBox fix, sogou, startup, showPanel;
+        readonly CheckBox fix, sogou, startup, showPanel, update;
         readonly RadioButton[] modes = new RadioButton[4];
         bool loading;
 
@@ -39,12 +39,18 @@ namespace PinyinTelex
                 modeBox.Controls.Add(r);
             }
             modeBox.Controls.Add(sogou = Check("Dùng với Sogou", () => app.SetSogou(sogou.Checked)));
-            root.Controls.Add(Group("Chế độ gõ (Ctrl+Shift: Việt / Anh)", modeBox));
+            modeBox.Controls.Add(new Label
+            {
+                Text = "Ctrl+Shift: chuyển Việt / Anh\nCtrl+Alt+Shift+1…5: chọn nhanh theo thứ tự trên",
+                AutoSize = true, ForeColor = SystemColors.GrayText, Margin = new Padding(3, 6, 3, 3)
+            });
+            root.Controls.Add(Group("Chế độ gõ", modeBox));
 
             var options = Column();
             options.Controls.Add(fix = Check("Sửa lỗi gợi ý (Chrome, Excel)", () => app.SetFix(fix.Checked)));
             options.Controls.Add(startup = Check("Khởi động cùng Windows", () => app.SetStartup(startup.Checked)));
             options.Controls.Add(showPanel = Check("Hiện bảng này khi mở app", () => app.SetShowPanel(showPanel.Checked)));
+            options.Controls.Add(update = Check("Tự động cập nhật", () => app.SetAutoUpdate(update.Checked)));
             root.Controls.Add(Group("Tùy chọn", options));
 
             var test = new TextBox { Width = 330, Margin = new Padding(6) };
@@ -103,6 +109,7 @@ namespace PinyinTelex
             sogou.Checked = app.WithSogou;
             startup.Checked = TrayApp.RunsAtStartup;
             showPanel.Checked = app.ShowPanelAtStart;
+            update.Checked = app.AutoUpdate;
             loading = false;
         }
 

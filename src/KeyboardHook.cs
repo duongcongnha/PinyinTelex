@@ -12,16 +12,19 @@ namespace PinyinTelex
     {
         static readonly IntPtr Marker = new IntPtr(0x50594E54);     // đánh dấu phím do chính mình gửi
         const char Filler = '\u202F';
+        const ushort UnusedKey = 0xE8;              // mã phím Windows không gán cho phím nào
 
         readonly KeyEngine engine;
         readonly HookProc keyProc, mouseProc;       // giữ tham chiếu để GC không dọn mất
         readonly WinEventProc focusProc;
         readonly IntPtr keyHook, mouseHook, focusHook;
         bool togglePending;
+        Keys heldDigit;                             // số của phím tắt đang được giữ
 
         public bool FixAutocomplete = true;
         public bool WithSogou;                      // đứng yên khi đang gõ tiếng Trung
         public event Action ToggleRequested;
+        public event Action<int> HotkeyPressed;     // Ctrl+Alt+Shift+1..5
         public event Action ImeUnreadable;
         int unreadable;                             // số phím liên tiếp không đọc được Anh/Trung
 
@@ -65,6 +68,7 @@ namespace PinyinTelex
                 {
                     bool down = m == WM_KEYDOWN || m == WM_SYSKEYDOWN;
                     CheckToggle((Keys)k.Vk, down);
+                    if (CheckHotkey((Keys)k.Vk, down)) return new IntPtr(1);
                     if (down && engine.Mode != InputMode.English && Handle((Keys)k.Vk)) return new IntPtr(1);
                 }
             }
@@ -86,6 +90,29 @@ namespace PinyinTelex
                 togglePending = false;
                 ToggleRequested?.Invoke();
             }
+        }
+
+        /// <summary>Ctrl+Alt+Shift+1..5. True nếu phải chặn phím, kể cả lúc phím lặp và lúc thả.</summary>
+        bool CheckHotkey(Keys k, bool down)
+        {
+            if (k == heldDigit && k != Keys.None)
+            {
+                if (!down) heldDigit = Keys.None;
+                return true;
+            }
+            if (!down || k < Keys.D1 || k > Keys.D5 || !Down(Keys.ControlKey) || !Down(Keys.Menu) || !Down(Keys.ShiftKey) ||
+                Down(Keys.LWin) || Down(Keys.RWin))
+                return false;
+
+            heldDigit = k;
+            engine.Reset();
+            // Số bị chặn nên Windows và Sogou tưởng chỉ có Ctrl, Alt, Shift được nhấn rồi thả, dễ đổi bàn phím
+            // hoặc đổi Anh/Trung. Gửi một phím vô hại để chúng biết đây là tổ hợp phím.
+            var list = new List<Input>();
+            Add(list, UnusedKey, (char)0, 0);
+            SendInput((uint)list.Count, list.ToArray(), Marshal.SizeOf(typeof(Input)));
+            HotkeyPressed?.Invoke(k - Keys.D0);
+            return true;
         }
 
         /// <summary>True nếu đã xử lý xong và phải chặn phím gốc.</summary>

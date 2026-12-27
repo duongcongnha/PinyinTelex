@@ -26,6 +26,7 @@ Cần Windows và [.NET SDK](https://dotnet.microsoft.com/download).
 | `src/KeyboardHook.cs` | Bắt và gửi phím |
 | `src/InputMethod.cs` | Đọc trạng thái Anh/Trung của Sogou |
 | `src/Program.cs` | Khay hệ thống |
+| `src/Updater.cs` | Tải và cài bản mới từ GitHub Releases |
 | `src/PanelForm.cs` | Bảng điều khiển |
 | `src/HelpForm.cs` | Cửa sổ hướng dẫn |
 | `src/Instruction.md` | Nội dung hướng dẫn, được nhúng vào app khi build |
@@ -41,6 +42,13 @@ Sửa `src/Instruction.md` rồi build lại để app hiện nội dung mới. 
 | `<!-- V -->` | Tiếng Việt |
 | `<!-- M -->` | Việt + Pinyin |
 | `<!-- P -->` | Chỉ Pinyin |
+
+## Phát hành bản mới
+
+1. Tăng `Version` trong `src/PinyinTelex.csproj` và `version` trong `src/app.manifest`.
+2. Commit, rồi tạo và push tag `v` kèm đúng số đó, ví dụ `v1.2.0`.
+
+GitHub Actions sẽ build và đăng release. App trên máy người dùng tự cập nhật theo release mới nhất, trừ bản nháp và pre-release.
 
 ## Giấy phép
 

@@ -22,16 +22,36 @@ namespace PinyinTelex
         /// <summary>Trạng thái ở cửa sổ đang gõ. Unknown: đang chọn tiếng Trung nhưng không đọc được Anh/Trung.</summary>
         public static ImeState Current()
         {
-            var info = new GuiThreadInfo { Size = Marshal.SizeOf(typeof(GuiThreadInfo)) };
-            IntPtr window = GetGUIThreadInfo(0, ref info) && info.Focus != IntPtr.Zero ? info.Focus : GetForegroundWindow();
+            IntPtr window = FocusedWindow();
             return window == IntPtr.Zero ? ImeState.NotChinese : Of(window);
+        }
+
+        /// <summary>Cửa sổ đang gõ có đang chọn bộ gõ tiếng Trung không, dù ở Trung hay Anh.</summary>
+        public static bool ChineseSelected
+        {
+            get
+            {
+                IntPtr window = FocusedWindow();
+                return window != IntPtr.Zero && HasChineseLayout(window);
+            }
+        }
+
+        static IntPtr FocusedWindow()
+        {
+            var info = new GuiThreadInfo { Size = Marshal.SizeOf(typeof(GuiThreadInfo)) };
+            return GetGUIThreadInfo(0, ref info) && info.Focus != IntPtr.Zero ? info.Focus : GetForegroundWindow();
+        }
+
+        static bool HasChineseLayout(IntPtr window)
+        {
+            uint pid;
+            long layout = GetKeyboardLayout(GetWindowThreadProcessId(window, out pid)).ToInt64();
+            return (layout & 0x3FF) == LangChinese;
         }
 
         public static ImeState Of(IntPtr window)
         {
-            uint pid;
-            long layout = GetKeyboardLayout(GetWindowThreadProcessId(window, out pid)).ToInt64();
-            if ((layout & 0x3FF) != LangChinese) return ImeState.NotChinese;
+            if (!HasChineseLayout(window)) return ImeState.NotChinese;
 
             IntPtr ime = ImmGetDefaultIMEWnd(window), conversion, open;
             if (ime == IntPtr.Zero || !Query(ime, IMC_GETCONVERSIONMODE, out conversion)) return ImeState.Unknown;

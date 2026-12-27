@@ -33,6 +33,9 @@ namespace PinyinTelex
         public struct Input { public int Type; public InputUnion U; }
 
         [StructLayout(LayoutKind.Sequential)]
+        public struct LastInput { public int Size; public uint Time; }
+
+        [StructLayout(LayoutKind.Sequential)]
         public struct GuiThreadInfo
         {
             public int Size, Flags;
@@ -52,6 +55,7 @@ namespace PinyinTelex
         [DllImport("user32.dll")] public static extern short GetAsyncKeyState(int vk);
         [DllImport("user32.dll")] public static extern short GetKeyState(int vk);
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr GetModuleHandle(string name);
+        [DllImport("user32.dll")] public static extern bool GetLastInputInfo(ref LastInput info);
         [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
         [DllImport("user32.dll")] public static extern bool GetGUIThreadInfo(uint thread, ref GuiThreadInfo info);
         [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint pid);

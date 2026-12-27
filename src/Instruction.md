@@ -41,9 +41,16 @@ Nếu bạn đang gõ chữ Hán bằng Sogou, hãy bật thêm ô **Dùng với
 | Thao tác | Kết quả |
 |---|---|
 | Nhấn **Ctrl + Shift** | Chuyển qua lại Tiếng Việt và Tiếng Anh |
+| Nhấn **Ctrl + Alt + Shift + 1** | Tiếng Việt (V) |
+| Nhấn **Ctrl + Alt + Shift + 2** | Tiếng Anh (E) |
+| Nhấn **Ctrl + Alt + Shift + 3** | Việt + Pinyin (VP) |
+| Nhấn **Ctrl + Alt + Shift + 4** | Chỉ Pinyin (P) |
+| Nhấn **Ctrl + Alt + Shift + 5** | Bật hoặc tắt **Dùng với Sogou** |
 | Bấm **chuột trái** vào biểu tượng | Lần lượt V, E, VP, P rồi quay lại V |
 | **Nhấp đúp** vào biểu tượng | Mở Bảng điều khiển, chọn trên bảng điều khiển |
 | Bấm **chuột phải** vào biểu tượng | Mở menu, chọn thẳng chế độ cần dùng |
+
+Các phím tắt trên dùng hàng số phía trên bàn phím chữ, không dùng numpad.
 
 Đang ở VP hoặc P mà nhấn Ctrl + Shift thì app chuyển sang Tiếng Anh. App nhớ chế độ dùng lần cuối cho lần mở sau.
 
@@ -215,7 +222,7 @@ Pinyin không dấu có thể bị hiểu thành tiếng Việt, ví dụ `laosh
 
 ## Dùng với Sogou
 
-Nếu bạn gõ chữ Hán bằng Sogou, hãy bật ô **Dùng với Sogou** trong Bảng điều khiển hoặc trong menu chuột phải của biểu tượng. Khi đó, nhấn **Shift** để chuyển Anh/Trung trong Sogou như bình thường:
+Nếu bạn gõ chữ Hán bằng Sogou, hãy bật ô **Dùng với Sogou** trong Bảng điều khiển hoặc trong menu chuột phải của biểu tượng, hoặc nhấn **Ctrl + Alt + Shift + 5**. Khi đó, nhấn **Shift** để chuyển Anh/Trung trong Sogou như bình thường:
 
 | Trạng thái | PinyinTelex |
 |---|---|
@@ -238,9 +245,18 @@ Nhấp đúp vào biểu tượng để mở bảng. Cũng có thể bấm chu�
 | Sửa lỗi gợi ý (Chrome, Excel) | Tránh mất chữ hoặc lặp chữ ở ô có gợi ý tự động. Nên để bật. |
 | Khởi động cùng Windows | Tự chạy mỗi khi mở máy |
 | Hiện bảng này khi mở app | Hiện bảng điều khiển khi mở app, tắt nếu muốn app mở lên là chạy ngầm  |
+| Tự động cập nhật | Tự tải và cài bản mới. Xem mục **Cập nhật**. |
 | Gõ thử | Ô trống để thử cách gõ |
 
 Nút **Đóng** chỉ ẩn bảng, bộ gõ vẫn chạy. Muốn tắt hẳn thì bấm **Thoát hẳn**.
+
+## Cập nhật
+
+Khi ô **Tự động cập nhật** đang bật, app kiểm tra bản mới trên GitHub mỗi ngày một lần. Có bản mới thì app tự tải về, đợi bạn ngừng dùng máy 1 phút và đã đóng các cửa sổ của app, rồi tự mở lại bằng bản mới. Các cài đặt được giữ nguyên.
+
+Muốn cập nhật ngay, bấm chuột phải vào biểu tượng, chọn **Kiểm tra cập nhật**.
+
+> Nếu báo không cập nhật được vì không có quyền ghi, hãy chuyển `PinyinTelex.exe` sang thư mục khác, ví dụ Documents, rồi mở lại.
 
 ## Xử lý sự cố
 
