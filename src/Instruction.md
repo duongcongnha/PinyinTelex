@@ -5,7 +5,7 @@ Bộ gõ **tiếng Việt** và **pinyin có dấu thanh** cho Windows. Tiếng 
 ## Bắt đầu nhanh
 
 1. Thoát UniKey, EVKey hoặc bộ gõ khác nếu đang mở. Hai bộ gõ chạy cùng lúc sẽ làm chữ bị sai.
-2. Mở `PinyinTelex.exe`. App không cần cài đặt. Biểu tượng của app nằm cạnh đồng hồ, góc dưới bên phải màn hình.
+2. Mở `PinyinTelex.exe`. App không cần cài đặt. Biểu tượng của app nằm gần đồng hồ, góc dưới bên phải màn hình.
 3. Mở Word, trình duyệt hoặc bất kỳ chỗ nào gõ được chữ rồi gõ thử:
 
 <!-- V -->
@@ -14,14 +14,14 @@ Bộ gõ **tiếng Việt** và **pinyin có dấu thanh** cho Windows. Tiếng 
 | `xin chaof` | xin chào |
 | `tieesng Vieetj` | tiếng Việt |
 
-Để gõ pinyin, bấm chuột trái vào biểu tượng cho tới khi hiện chữ **VP**, rồi gõ:
+Để gõ pinyin cùng tiếng Việt, bấm chuột trái vào biểu tượng cho tới khi hiện chữ **VP**, rồi gõ:
 
 <!-- M -->
 | Gõ | Ra |
 |---|---|
 | `ni3hao3` | nǐhǎo |
 
-> Không thấy biểu tượng? Bấm mũi tên **^** cạnh đồng hồ, rồi kéo biểu tượng ra thanh tác vụ.
+> Không thấy biểu tượng? Bấm mũi tên **^** ở góc dưới bên phải màn hình gần đồng hồ.
 
 ## Bốn chế độ gõ
 
@@ -32,7 +32,9 @@ Chữ trên biểu tượng cho biết app đang ở chế độ nào.
 | **V** đỏ | Tiếng Việt | Gõ tiếng Việt hằng ngày. Phím số luôn ra số. |
 | **E** xanh dương | Tiếng Anh | Tắt bộ gõ, gõ gì ra nấy. |
 | **VP** tím | Việt + Pinyin | Viết lẫn tiếng Việt và pinyin, ví dụ soạn bài học tiếng Trung. |
-| **P** xanh lá | Chỉ Pinyin | Gõ toàn pinyin. Các chữ s f r x j w không biến thành dấu. |
+| **P** xanh lá | Chỉ Pinyin | Chỉ gõ pinyin. Các chữ s f r x j w không biến thành dấu. |
+
+Nếu bạn đang gõ chữ Hán bằng Sogou, hãy bật thêm ô **Dùng với Sogou**, app sẽ không can thiệp khi bạn tìm hán tự bằng Sogou. Xem chi tiết ở mục **Dùng với Sogou**.
 
 ### Cách đổi chế độ
 
@@ -40,7 +42,7 @@ Chữ trên biểu tượng cho biết app đang ở chế độ nào.
 |---|---|
 | Nhấn **Ctrl + Shift** | Chuyển qua lại Tiếng Việt và Tiếng Anh |
 | Bấm **chuột trái** vào biểu tượng | Lần lượt V, E, VP, P rồi quay lại V |
-| **Nhấp đúp** vào biểu tượng | Mở Bảng điều khiển, giữ nguyên chế độ |
+| **Nhấp đúp** vào biểu tượng | Mở Bảng điều khiển, chọn trên bảng điều khiển |
 | Bấm **chuột phải** vào biểu tượng | Mở menu, chọn thẳng chế độ cần dùng |
 
 Đang ở VP hoặc P mà nhấn Ctrl + Shift thì app chuyển sang Tiếng Anh. App nhớ chế độ dùng lần cuối cho lần mở sau.
@@ -155,6 +157,13 @@ Phím **5** đổi u thành ü. Dấu thanh gõ trước hay sau số 5 đều �
 | `nu35` | nǚ |
 | `lu5e4` | lüè |
 
+Gõ 5 thêm lần nữa để hủy hai chấm, lấy lại số:
+
+<!-- M -->
+| Gõ | Ra |
+|---|---|
+| `nu55` | nu5 |
+
 ### Gõ liền nhiều âm tiết
 
 <!-- M -->
@@ -175,7 +184,6 @@ Phím **5** đổi u thành ü. Dấu thanh gõ trước hay sau số 5 đều �
 |---|---|---|
 | Đổi sang thanh khác | `ma12` | má |
 | Hủy dấu, lấy lại số | `ma11` | ma1 |
-| Hủy hai chấm | `nu55` | nu5 |
 
 ## Gõ lẫn Việt và pinyin
 
@@ -186,24 +194,38 @@ Phím **5** đổi u thành ü. Dấu thanh gõ trước hay sau số 5 đều �
 |---|---|
 | `ni3hao3 laf xin chaof` | nǐhǎo là xin chào |
 
-Vài trường hợp cần để ý:
+Chữ chỉ sửa dấu Việt, số chỉ sửa dấu pinyin. Vài trường hợp cần để ý:
 
 <!-- M -->
 | Muốn có | Gõ | Ra |
 |---|---|---|
 | Âm "er" | `err2` | ér |
-| Pinyin có đuôi r | `hair2` | háir |
-| Chữ Việt có dấu hỏi, kèm số | `hair22` | hải2 |
+| Pinyin có đuôi r | `hai2r`, `hairr2` | háir |
+| Chữ Việt có dấu, kèm số | `hair2` | hải2 |
 
-Pinyin không dấu có thể bị hiểu thành tiếng Việt, ví dụ `laoshi` ra "láohi". Gặp trường hợp này, hãy chuyển sang chế độ **P**.
+Pinyin không dấu có thể bị hiểu thành tiếng Việt, ví dụ `laoshi` ra "láohi". Nếu chỉ muốn gõ pinyin mà không gõ tiếng Việt, hãy chuyển sang chế độ **P**.
 
 ## Gõ số
 
-Ở chế độ **VP** và **P**, phím 1 đến 5 ở hàng số có thể biến thành dấu, ví dụ `A4` ra À và `quan1` ra quān. Khi cần số thật, chọn một trong các cách:
+Ở chế độ **VP** và **P**, phím 1 đến 5 ở hàng số có thể biến thành dấu, ví dụ `A4` ra À và `quan1` ra quān. Khi cần số thật, chọn một trong các cách sau:
 
-- Gõ số ở **bàn phím số bên phải** (numpad). Số ở đây luôn là số.
+- Gõ số ở **bàn phím số bên phải** (numpad). Số ở đây không đặt dấu cho chữ.
 - Gõ lặp số đó: `A44` ra A4.
 - Chuyển về chế độ **V** hoặc **E**.
+
+## Dùng với Sogou
+
+Nếu bạn gõ chữ Hán bằng Sogou, hãy bật ô **Dùng với Sogou** trong Bảng điều khiển hoặc trong menu chuột phải của biểu tượng. Khi đó, nhấn **Shift** để chuyển Anh/Trung trong Sogou như bình thường:
+
+| Trạng thái | PinyinTelex |
+|---|---|
+| Sogou, tiếng Trung (**中**) | Không đặt dấu, để Sogou gõ chữ Hán |
+| Sogou, tiếng Anh (**英**) | Gõ theo chế độ đang chọn (V, VP, P) |
+| ENG hoặc bàn phím khác | Gõ theo chế độ đang chọn (V, VP, P) |
+
+Trước khi bật ô, nhớ chọn Sogou làm phương thức nhập liệu chính (phần ngôn ngữ nhập gần đồng hồ, góc dưới bên phải màn hình). App sẽ báo lỗi và không dùng chung được với Sogou nếu không tìm thấy Sogou, Sogou chưa được chọn, hoặc không đọc được trạng thái Anh/Trung của Sogou.
+
+Nếu không bật ô này, đừng dùng PinyinTelex khi đang gõ tiếng Trung, vì phím dấu sẽ làm sai pinyin của Sogou.
 
 ## Bảng điều khiển
 
@@ -212,9 +234,10 @@ Nhấp đúp vào biểu tượng để mở bảng. Cũng có thể bấm chu�
 | Mục | Ý nghĩa |
 |---|---|
 | Chế độ gõ | Chọn một trong bốn chế độ |
+| Dùng với Sogou | Đứng yên khi Sogou đang gõ tiếng Trung. Xem mục **Dùng với Sogou**. |
 | Sửa lỗi gợi ý (Chrome, Excel) | Tránh mất chữ hoặc lặp chữ ở ô có gợi ý tự động. Nên để bật. |
-| Khởi động cùng Windows | Tự chạy ngầm mỗi khi mở máy |
-| Hiện bảng này khi mở app | Tắt nếu muốn app mở lên là chạy ngầm luôn |
+| Khởi động cùng Windows | Tự chạy mỗi khi mở máy |
+| Hiện bảng này khi mở app | Hiện bảng điều khiển khi mở app, tắt nếu muốn app mở lên là chạy ngầm  |
 | Gõ thử | Ô trống để thử cách gõ |
 
 Nút **Đóng** chỉ ẩn bảng, bộ gõ vẫn chạy. Muốn tắt hẳn thì bấm **Thoát hẳn**.

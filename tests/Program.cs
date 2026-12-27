@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Text;
+using System.Text.RegularExpressions;
 using PinyinTelex;
 
 static class Program
@@ -40,7 +41,11 @@ static class Program
             if (mode == null || line.StartsWith("|---")) continue;
             var c = Array.ConvertAll(line.Trim('|').Split('|'), x => x.Trim());
             if (type < 0) { type = Array.IndexOf(c, "Gõ"); result = Array.IndexOf(c, "Ra"); continue; }
-            list.Add(mode + "\t" + c[type].Trim('`').Replace(' ', '_') + "\t" + c[result]);
+            // một ô có thể ghi nhiều cách gõ cùng ra một kết quả: `hai2r`, `hairr2`
+            var ways = Regex.Matches(c[type], "`([^`]+)`");
+            if (ways.Count == 0) throw new FormatException("Cot Go phai dat phim trong dau `: " + line);
+            foreach (Match way in ways)
+                list.Add(mode + "\t" + way.Groups[1].Value.Replace(' ', '_') + "\t" + c[result]);
         }
         Console.WriteLine("{0} vi du trong huong dan", list.Count);
         return list.ToArray();

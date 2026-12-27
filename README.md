@@ -24,6 +24,7 @@ Cần Windows và [.NET SDK](https://dotnet.microsoft.com/download).
 |---|---|
 | `src/Engine` | Xử lý phím, không phụ thuộc Windows |
 | `src/KeyboardHook.cs` | Bắt và gửi phím |
+| `src/InputMethod.cs` | Đọc trạng thái Anh/Trung của Sogou |
 | `src/Program.cs` | Khay hệ thống |
 | `src/PanelForm.cs` | Bảng điều khiển |
 | `src/HelpForm.cs` | Cửa sổ hướng dẫn |

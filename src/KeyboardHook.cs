@@ -20,7 +20,10 @@ namespace PinyinTelex
         bool togglePending;
 
         public bool FixAutocomplete = true;
+        public bool WithSogou;                      // đứng yên khi đang gõ tiếng Trung
         public event Action ToggleRequested;
+        public event Action ImeUnreadable;
+        int unreadable;                             // số phím liên tiếp không đọc được Anh/Trung
 
         public KeyboardHook(KeyEngine engine)
         {
@@ -99,6 +102,12 @@ namespace PinyinTelex
                 return false;
             }
 
+            if (WithSogou && TypingChinese())
+            {
+                engine.Reset();
+                return false;
+            }
+
             bool shift = Down(Keys.ShiftKey);
             Edit edit = null;
             if (k >= Keys.A && k <= Keys.Z)
@@ -117,6 +126,15 @@ namespace PinyinTelex
             if (edit == null) return false;
             Send(edit);
             return true;
+        }
+
+        /// <summary>Không đọc được thì vẫn gõ như thường; hụt 3 phím liền mới báo, vì app đích có thể chỉ bận chốc lát.</summary>
+        bool TypingChinese()
+        {
+            var state = InputMethod.Current();
+            unreadable = state == ImeState.Unknown ? unreadable + 1 : 0;
+            if (unreadable == 3) ImeUnreadable?.Invoke();
+            return state == ImeState.Chinese;
         }
 
         void Send(Edit e)

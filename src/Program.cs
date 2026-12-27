@@ -35,13 +35,21 @@ namespace PinyinTelex
         readonly NotifyIcon tray = new NotifyIcon();
         readonly PanelForm panel;
         readonly RegisteredWaitHandle showWait;
-        readonly ToolStripMenuItem fixItem, startupItem;
+        readonly ToolStripMenuItem sogouItem, fixItem, startupItem;
         readonly ToolStripMenuItem[] modeItems = new ToolStripMenuItem[4];
+        // đợi cửa sổ hiện xong thì mới đọc được phương thức nhập liệu
+        readonly System.Windows.Forms.Timer startCheck = new System.Windows.Forms.Timer { Interval = 800 };
         HelpForm help;
-        bool hiddenHintShown;
+        bool hiddenHintShown, unreadableShown;
+
+        const string NoSogou = "Không tìm thấy Sogou. Hãy cài Sogou và thêm vào danh sách phương thức nhập liệu của Windows.";
+        const string SelectSogou = "Hãy chọn Sogou làm phương thức nhập liệu chính.";
+        const string SogouUnreadable = "Không đọc được trạng thái Anh/Trung của Sogou.";
+        const string UseEnglish = "Hãy chọn tiếng Anh (ENG) làm phương thức nhập liệu chính, nếu không app có thể gặp lỗi không dự báo trước.";
 
         public InputMode Mode { get { return engine.Mode; } }
         public bool Fix { get { return hook.FixAutocomplete; } }
+        public bool WithSogou { get { return hook.WithSogou; } }
         public bool ShowPanelAtStart { get; private set; }
 
         public TrayApp(WaitHandle showRequest, bool startHidden)
@@ -53,6 +61,7 @@ namespace PinyinTelex
                 int m = k.GetValue("InputMode") as int? ?? 0;
                 engine.Mode = m >= 0 && m <= 3 ? (InputMode)m : InputMode.Viet;
                 hook.FixAutocomplete = (k.GetValue("FixAutocomplete") as int? ?? 1) != 0;
+                hook.WithSogou = (k.GetValue("WithSogou") as int? ?? 0) != 0;
                 ShowPanelAtStart = (k.GetValue("ShowPanel") as int? ?? 1) != 0;
             }
 
@@ -67,6 +76,8 @@ namespace PinyinTelex
                 modeItems[i] = new ToolStripMenuItem(ModeNames[i], null, (s, e) => SetMode(mode));
                 menu.Items.Add(modeItems[i]);
             }
+            sogouItem = new ToolStripMenuItem("Dùng với Sogou", null, (s, e) => SetSogou(!WithSogou));
+            menu.Items.Add(sogouItem);
             menu.Items.Add(new ToolStripSeparator());
             fixItem = new ToolStripMenuItem("Sửa lỗi gợi ý (Chrome, Excel)", null, (s, e) => SetFix(!Fix));
             startupItem = new ToolStripMenuItem("Khởi động cùng Windows", null, (s, e) => SetStartup(!RunsAtStartup));
@@ -98,6 +109,58 @@ namespace PinyinTelex
             Refresh();
             tray.Visible = true;
             if (ShowPanelAtStart && !startHidden) ShowPanel();
+
+            hook.ImeUnreadable += () => panel.BeginInvoke((Action)WarnUnreadable);
+            startCheck.Tick += (s, e) => { startCheck.Stop(); CheckInputMethod(); };
+            startCheck.Start();
+        }
+
+        /// <summary>Lúc mở app: bật Sogou thì Sogou phải dùng được, không thì không được đang gõ tiếng Trung.</summary>
+        void CheckInputMethod()
+        {
+            if (!WithSogou) { WarnIfChinese(); return; }
+            string error = !InputMethod.SogouAdded ? NoSogou
+                : InputMethod.SogouSelected && InputMethod.Of(panel.Handle) == ImeState.Unknown ? SogouUnreadable : null;
+            if (error == null) return;
+            ApplySogou(false);
+            Warn(error);
+        }
+
+        void WarnIfChinese()
+        {
+            if (InputMethod.Current() == ImeState.Chinese) Warn(UseEnglish);
+        }
+
+        void WarnUnreadable()
+        {
+            if (unreadableShown) return;
+            unreadableShown = true;
+            Warn(SogouUnreadable);
+        }
+
+        void Warn(string message)
+        {
+            const MessageBoxOptions topMost = (MessageBoxOptions)0x40000;       // lỗi có thể hiện lúc đang ở app khác
+            MessageBox.Show(message, "PinyinTelex", MessageBoxButtons.OK, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button1, topMost);
+        }
+
+        /// <summary>Gọi từ bảng hoặc menu khay, lúc đó app đang ở trên cùng. Có lỗi thì ô không bật.</summary>
+        public void SetSogou(bool on)
+        {
+            string error = !on ? null
+                : !InputMethod.SogouAdded ? NoSogou
+                : !InputMethod.SogouSelected ? SelectSogou
+                : InputMethod.Of(panel.Handle) == ImeState.Unknown ? SogouUnreadable : null;
+            ApplySogou(on && error == null);
+            if (error != null) Warn(error);
+            else if (!on) WarnIfChinese();
+        }
+
+        void ApplySogou(bool on)
+        {
+            hook.WithSogou = on;
+            Save("WithSogou", on ? 1 : 0);
+            Refresh();
         }
 
         void ShowPanel()
@@ -168,6 +231,7 @@ namespace PinyinTelex
         {
             int m = (int)engine.Mode;
             for (int i = 0; i < 4; i++) modeItems[i].Checked = i == m;
+            sogouItem.Checked = WithSogou;
             fixItem.Checked = hook.FixAutocomplete;
             startupItem.Checked = RunsAtStartup;
             tray.Text = "PinyinTelex: " + ModeNames[m];
@@ -205,7 +269,7 @@ namespace PinyinTelex
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing) { showWait.Unregister(null); panel.Dispose(); help?.Dispose(); tray.Visible = false; tray.Dispose(); hook.Dispose(); }
+            if (disposing) { startCheck.Dispose(); showWait.Unregister(null); panel.Dispose(); help?.Dispose(); tray.Visible = false; tray.Dispose(); hook.Dispose(); }
             base.Dispose(disposing);
         }
     }

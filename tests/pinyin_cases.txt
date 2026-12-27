@@ -34,7 +34,9 @@ M	lu50	lu50
 M	ni3hao3	nǐhǎo
 M	dui4buqi3	duìbuqǐ
 M	wan2r	wánr
-M	nar3	nǎr
+M	nar3	nả3
+M	na3r	nǎr
+P	nar3	nǎr
 M	xian1	xiān
 M	xi1an1	xīān
 M	xi1'an1	xī'ān
@@ -50,8 +52,15 @@ M	[	[
 M	tuw	tư
 M	err2	ér
 M	er2	ẻ2
-M	hair2	háir
-M	hair22	hải2
+M	hair2	hải2
+M	hai2r	háir
+P	hair2	háir
+M	zhe4r	zhèr
+M	yi4dian3r	yìdiǎnr
+M	yi2hui4r	yíhuìr
+M	xiao3hai2r	xiǎoháir
+M	bar2	bả2
+M	hair22	hải22
 M	hairr2	háir
 M	mas3	má3
 M	tooi1	tôi1
@@ -81,7 +90,7 @@ M	ma1<	m
 M	ma1<as	má
 M	hao3_<4	hào
 M	ma11<2	má
-M	hair22<	hải
+M	hair2<	hải
 M	tieesng_Vieetj	tiếng Việt
 M	ass	as
 M	zhong1guo2	zhōngguó

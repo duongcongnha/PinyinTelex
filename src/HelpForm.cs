@@ -84,7 +84,7 @@ h1{font-size:28px;margin:0 0 6px 0;color:#b22222}
 h2{font-size:21px;margin:36px 0 10px 0;padding-bottom:6px;border-bottom:2px solid #eee;color:#b22222}
 h3{font-size:16px;margin:24px 0 6px 0}
 p{margin:8px 0} li{margin:5px 0} ul,ol{margin:8px 0;padding-left:26px}
-table{border-collapse:collapse;margin:10px 0 14px 0;min-width:300px}
+table{border-collapse:collapse;margin:10px 0 30px 0;min-width:300px}
 th,td{border:1px solid #ddd;padding:6px 14px;text-align:left;vertical-align:top}
 th{background:#f5f5f7;font-weight:600}
 code{font-family:Consolas,monospace;font-size:14px;background:#f1f1f4;border:1px solid #ddd;border-radius:4px;padding:1px 6px}

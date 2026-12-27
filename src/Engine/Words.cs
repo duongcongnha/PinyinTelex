@@ -45,7 +45,6 @@ namespace PinyinTelex
         readonly InputMode mode;
         List<Cell> cells = new List<Cell>();
         bool abbreviation;      // có đ: cho phép bắt đầu lại âm tiết giữa từ (QĐND)
-        string raw = "";        // các phím đã gõ; null khi không còn khớp
 
         public VietWord(InputMode mode) { this.mode = mode; }
 
@@ -53,14 +52,13 @@ namespace PinyinTelex
         {
             var w = new VietWord(mode);
             foreach (char c in s) w.Append(c);
-            w.raw = s;
             return w;
         }
 
         VietWord Clone()
         {
             var w = new VietWord(mode);
-            w.cells.AddRange(cells); w.abbreviation = abbreviation; w.raw = raw;
+            w.cells.AddRange(cells); w.abbreviation = abbreviation;
             return w;
         }
 
@@ -81,18 +79,17 @@ namespace PinyinTelex
 
         public override Word Literal(char ch)
         {
-            var w = Clone(); w.raw = null; w.Append(ch); return w;
+            var w = Clone(); w.Append(ch); return w;
         }
 
         public override Word Key(char ch)
         {
             if (mode != InputMode.Viet && ch >= '1' && ch <= '5')
             {
-                var p = PinyinWord.Convert(this, raw, ch, mode);
+                var p = PinyinWord.Convert(this, ch, mode);
                 if (p != null) return p;
             }
             var w = Clone();
-            if (w.raw != null) w.raw += ch;
             if (mode == InputMode.Pinyin) w.Append(ch); else w.Telex(ch);
             return w;
         }
@@ -328,7 +325,6 @@ namespace PinyinTelex
             var w = Clone();
             int n = w.cells.Count - 1;
             if (n < 0) return w;
-            w.raw = null;
             w.Parse();
             // Xóa 1 chữ trong vần / âm cuối đầu tiên: dấu có thể phải dời chỗ (hoàn -> hòa)
             if (w.v != "" && n > w.vs && n <= w.fs)

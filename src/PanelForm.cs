@@ -8,7 +8,7 @@ namespace PinyinTelex
     sealed class PanelForm : Form
     {
         readonly TrayApp app;
-        readonly CheckBox fix, startup, showPanel;
+        readonly CheckBox fix, sogou, startup, showPanel;
         readonly RadioButton[] modes = new RadioButton[4];
         bool loading;
 
@@ -38,6 +38,7 @@ namespace PinyinTelex
                 r.CheckedChanged += (s, e) => { if (!loading && r.Checked) app.SetMode(mode); };
                 modeBox.Controls.Add(r);
             }
+            modeBox.Controls.Add(sogou = Check("Dùng với Sogou", () => app.SetSogou(sogou.Checked)));
             root.Controls.Add(Group("Chế độ gõ (Ctrl+Shift: Việt / Anh)", modeBox));
 
             var options = Column();
@@ -99,6 +100,7 @@ namespace PinyinTelex
             loading = true;
             for (int i = 0; i < 4; i++) modes[i].Checked = i == (int)app.Mode;
             fix.Checked = app.Fix;
+            sogou.Checked = app.WithSogou;
             startup.Checked = TrayApp.RunsAtStartup;
             showPanel.Checked = app.ShowPanelAtStart;
             loading = false;

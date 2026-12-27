@@ -148,14 +148,12 @@ namespace PinyinTelex
             }
         }
 
-        /// <summary>Thử biến từ đang gõ Telex thành pinyin khi gặp phím 1-5.</summary>
-        public static Word Convert(Word word, string raw, char digit, InputMode mode)
+        /// <summary>Thử biến từ đang gõ Telex thành pinyin khi gặp phím 1-5. Từ đã có dấu Việt thì giữ nguyên: hair2 -> hải2.</summary>
+        public static Word Convert(Word word, char digit, InputMode mode)
         {
             if (digit == '5' && word.Text.All(c => c < 128 && char.IsLetter(c)) && PinyinTable.Umlaut(word.Text) != null)
                 return new PinyinWord(mode, UmlautLast(word.Text)) { before = word, digits = "5", open = true };
             string s = Fit(word.Text, digit);
-            // Phím gốc: hair (hải) + 2 -> háir. Riêng "er" nhường Telex, phải gõ err2.
-            if (s == null && raw != null && raw.ToLowerInvariant() != "er") s = Fit(raw, digit);
             if (s == null) return null;
             return new PinyinWord(mode, new[] { new Syllable(s, digit == '5' ? 0 : digit - '0') })
             { before = word, digits = digit.ToString(), open = digit == '5' };
