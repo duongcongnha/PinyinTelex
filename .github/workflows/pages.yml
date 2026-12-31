@@ -1,0 +1,40 @@
+name: Pages
+
+# Đăng trang web khi nội dung web, hướng dẫn hoặc số phiên bản thay đổi.
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'src/Instruction.md', 'src/PinyinTelex.csproj', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: node site/build.mjs
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/dist
+      - id: deploy
+        uses: actions/deploy-pages@v5
+
+      # IndexNow: báo Bing và các máy tìm kiếm tham gia rằng trang vừa đổi. Khóa này công khai theo thiết kế.
+      - name: Báo IndexNow
+        continue-on-error: true
+        run: |
+          curl -sS --fail-with-body https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d '{"host":"duongcongnha.github.io","key":"0df45b1618cbaca7590ec547e8844037","keyLocation":"https://duongcongnha.github.io/PinyinTelex/0df45b1618cbaca7590ec547e8844037.txt","urlList":["https://duongcongnha.github.io/PinyinTelex/","https://duongcongnha.github.io/PinyinTelex/huong-dan/"]}'

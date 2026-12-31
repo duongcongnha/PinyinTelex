@@ -2,6 +2,8 @@
 
 Bộ gõ **tiếng Việt** (Telex, kiểu UniKey) và **pinyin có dấu thanh** cho Windows. Gõ `tieesng Vieetj` ra tiếng Việt, gõ `ni3hao3` ra nǐhǎo.
 
+Trang web: https://duongcongnha.github.io/PinyinTelex/
+
 ## Tải về
 
 Tải `PinyinTelex.exe` ở mục [Releases](../../releases/latest) rồi mở lên, không cần cài đặt.
@@ -30,12 +32,13 @@ Cần Windows và [.NET SDK](https://dotnet.microsoft.com/download).
 | `src/PanelForm.cs` | Bảng điều khiển |
 | `src/HelpForm.cs` | Cửa sổ hướng dẫn |
 | `src/Instruction.md` | Nội dung hướng dẫn, được nhúng vào app khi build |
+| `site` | Trang web, chạy `node site/build.mjs` để tạo thử vào `site/dist` |
 | `tests/telex_golden.txt` | Kết quả lấy từ engine UniKey gốc (ibus-unikey, Simple Telex) |
 | `tests/pinyin_cases.txt` | Các ca pinyin và xung đột |
 
 ## Sửa hướng dẫn
 
-Sửa `src/Instruction.md` rồi build lại để app hiện nội dung mới. Bảng có cột Gõ và Ra, đứng sau một trong các dấu dưới đây, được chạy thử tự động khi build:
+Sửa `src/Instruction.md` rồi build lại để app hiện nội dung mới. Trang hướng dẫn trên web tự cập nhật khi push lên `main`. Bảng có cột Gõ và Ra, đứng sau một trong các dấu dưới đây, được chạy thử tự động khi build:
 
 | Dấu | Chế độ chạy thử |
 |---|---|
