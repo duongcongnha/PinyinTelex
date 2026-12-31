@@ -45,7 +45,7 @@ function markdown(text) {
 const appData = {
   '@context': 'https://schema.org', '@type': 'SoftwareApplication',
   name: 'PinyinTelex', url: site, downloadUrl: download, softwareVersion: version,
-  description: 'Bộ gõ pinyin có dấu thanh và tiếng Việt Telex cho Windows.',
+  description: 'Bộ gõ pinyin có dấu thanh và tiếng Việt Telex cho Windows, dùng chung với Sogou để gõ cả chữ Hán.',
   applicationCategory: 'UtilitiesApplication', operatingSystem: 'Windows 10, Windows 11',
   inLanguage: 'vi', image: site + 'img/icon.png', screenshot: site + 'img/bang-dieu-khien.png',
   license: repo + '/blob/main/LICENSE', sameAs: repo,
@@ -55,16 +55,26 @@ const guide = markdown(read('../src/Instruction.md'));
 const pages = [
   {
     path: '', base: './', body: read('index.html'),
-    title: 'PinyinTelex: bộ gõ pinyin có dấu và tiếng Việt cho Windows',
-    description: 'Bộ gõ miễn phí cho Windows: gõ ni3hao3 ra nǐhǎo, gõ tiếng Việt kiểu Telex như UniKey, dùng chung với Sogou để gõ chữ Hán. Không cần cài đặt.',
+    title: 'PinyinTelex: gõ Hán tự, pinyin có dấu và tiếng Việt cùng một chỗ',
+    description: 'Bộ gõ miễn phí cho Windows: gõ chữ Hán bằng Sogou, pinyin có dấu thanh (lao3shi1 ra lǎoshī) và tiếng Việt Telex trong cùng một câu, không cần chuyển app.',
     head: `<script type="application/ld+json">${JSON.stringify(appData)}</script>`,
   },
   {
-    path: 'huong-dan/', base: '../', head: '',
+    path: 'tai-ve/', base: '../', head: '', nav: 'Tải về', body: read('tai-ve.html'),
+    title: 'Tải PinyinTelex cho Windows 10, 11 - bộ gõ pinyin có dấu miễn phí',
+    description: 'Tải PinyinTelex miễn phí cho Windows 10 và 11: gõ pinyin có dấu thanh, tiếng Việt Telex, dùng chung với Sogou. Mở lên là gõ, không cần cài đặt.',
+  },
+  {
+    path: 'cai-dat/', base: '../', head: '', nav: 'Hướng dẫn cài đặt', body: read('cai-dat.html'),
+    title: 'Cách cài Sogou và PinyinTelex trên Windows để gõ tiếng Trung',
+    description: 'Hướng dẫn từng bước cài Sogou Pinyin và PinyinTelex trên Windows, cho hai app chạy chung để gõ chữ Hán, pinyin có dấu và tiếng Việt.',
+  },
+  {
+    path: 'huong-dan/', nav: 'Hướng dẫn sử dụng', base: '../', head: '',
     title: 'Cách gõ pinyin có dấu trên máy tính Windows - PinyinTelex',
     description: 'Hướng dẫn gõ pinyin có dấu thanh (mā má mǎ mà, ü) và tiếng Việt Telex trên Windows bằng PinyinTelex, dùng với Sogou, phím tắt và xử lý sự cố.',
     body: `<div class="band"><article class="in doc"><h1>Cách gõ pinyin có dấu và tiếng Việt trên Windows</h1>
-<p style="margin-top:18px">Hướng dẫn dùng PinyinTelex, bộ gõ miễn phí cho Windows. <a href="{{download}}">Tải PinyinTelex.exe</a></p>
+<p style="margin-top:18px">Hướng dẫn dùng PinyinTelex, bộ gõ miễn phí cho Windows. Chưa cài app hoặc Sogou thì xem <a href="{{base}}cai-dat/">hướng dẫn cài đặt</a>.</p>
 <nav aria-label="Mục lục"><ul class="toc">${guide.toc}</ul></nav>
 ${guide.html}</article></div>`,
   },
@@ -75,7 +85,8 @@ rmSync(dist, { recursive: true, force: true });
 cpSync(fileURLToPath(new URL('static/', here)), fileURLToPath(dist), { recursive: true });
 const layout = read('layout.html');
 for (const page of pages) {
-  const vars = { ...page, site, repo, download, version, url: site + page.path };
+  const nav = pages.filter(p => p.nav).map(p => `<a href="${page.base}${p.path}"${p === page ? ' aria-current="page"' : ''}>${p.nav}</a>`).join('\n');
+  const vars = { ...page, nav, site, repo, download, version, url: site + page.path };
   const fill = s => s.replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in vars)) throw new Error(`Thiếu {{${k}}}`); return vars[k]; });
   mkdirSync(new URL(page.path, dist), { recursive: true });
   writeFileSync(new URL(page.path + 'index.html', dist), fill(fill(layout)));

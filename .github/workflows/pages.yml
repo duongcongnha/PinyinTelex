@@ -37,4 +37,4 @@ jobs:
         run: |
           curl -sS --fail-with-body https://api.indexnow.org/indexnow \
             -H 'Content-Type: application/json; charset=utf-8' \
-            -d '{"host":"duongcongnha.github.io","key":"0df45b1618cbaca7590ec547e8844037","keyLocation":"https://duongcongnha.github.io/PinyinTelex/0df45b1618cbaca7590ec547e8844037.txt","urlList":["https://duongcongnha.github.io/PinyinTelex/","https://duongcongnha.github.io/PinyinTelex/huong-dan/"]}'
+            -d '{"host":"duongcongnha.github.io","key":"0df45b1618cbaca7590ec547e8844037","keyLocation":"https://duongcongnha.github.io/PinyinTelex/0df45b1618cbaca7590ec547e8844037.txt","urlList":["https://duongcongnha.github.io/PinyinTelex/","https://duongcongnha.github.io/PinyinTelex/tai-ve/","https://duongcongnha.github.io/PinyinTelex/cai-dat/","https://duongcongnha.github.io/PinyinTelex/huong-dan/"]}'
